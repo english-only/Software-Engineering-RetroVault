@@ -1,122 +1,65 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
+const pages = ["Home", "Catalogue", "About"]
+
 function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+  const [currentPage, setCurrentPage] = useState("Home")
 }
 
-export default App
+return (
+    <div className="app-container">
+      <header className="site-header">
+        <a href="#home" 
+        className="brand"
+        > RetroVault </a>
+
+      <nav aria-label='Main navigation'>
+        {pages.map((page) => (
+          <button 
+          key={page}
+          className={currentPage === page ? "nav-link active" : "nav-link"}
+          onClick={() => setCurrentPage(page)}
+          type="button"
+          aria-current={currentPage === page ? "page" : undefined}
+          >
+            {page}
+          </button>
+        ))}
+      </nav>
+      </header>
+
+      <main>
+        {currentPage === "Home" && (
+          <section className="hero">
+            <h1 classname='hero-title'>Welcome to RetroVault</h1>
+            <p className='hero-description'>Your ultimate destination for retro gaming and nostalgia.</p>
+        
+        <button className='primary-button'
+            onClick={() => setCurrentPage("Catalogue")}>
+              Explore the Catalogue
+            </button>
+          </section>
+        )}
+        {currentPage === "Catalogue" && (
+          <section className="catalogue">
+            <h2 className='catalogue-title'>Catalogue</h2>
+            <p className='catalogue-description'>Discover our extensive collection of retro games and memorabilia.</p>
+          </section>
+        )}
+        {currentPage === "About" && (
+          <section className="about">
+            <h2 className='about-title'>About RetroVault</h2>
+            <p className='about-description'>Learn more about our mission to preserve and celebrate retro gaming culture.</p>
+          </section>
+        )}
+      </main>
+
+      <footer className='site-footer'>
+        <p> RetroVault - A retro gaming Catalogue</p>
+      </footer>
+      </div>
+);
+)
+
+export default App;
