@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './App.css';
+import Catalogue from './pages/Catalogue';
 
 const pages = ['Home', 'Catalogue', 'About'];
 
@@ -58,16 +59,8 @@ function App() {
           </section>
         )}
 
-        {currentPage === 'Catalogue' && (
-          <section className="catalogue">
-            <h2 className="catalogue-title">Catalogue</h2>
-            
-            <p className="catalogue-description">
-              Discover our extensive collection of retro games and memorabilia.
-            </p>
-          </section>
-        )}
-
+        {currentPage === 'Catalogue' && <Catalogue />}
+        
         {currentPage === 'About' && (
           <section className="about">
             <h2 className="about-title">About RetroVault</h2>

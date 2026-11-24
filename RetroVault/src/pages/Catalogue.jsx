@@ -21,8 +21,15 @@ function Catalogue() {
         </div>
         <div className="search-row">
             <div className="search-bar">
-                <label htmlFor="game-search" className="search-label"></label>
+                <label htmlFor="game-search" className="search-label">
+                    Search games by Title 
+                    </label> 
+                    <input type="search" id="game-search" placeholder="Enter game title..." className="search-input" 
+                    onChange={(event)} = { (event) => setQuery(event.target.value) }/>
             </div>
         </div>
     </section>
-  )
+  );
+}
+
+export default Catalogue;
