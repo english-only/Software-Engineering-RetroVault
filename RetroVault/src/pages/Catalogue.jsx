@@ -25,7 +25,8 @@ function Catalogue() {
                     Search games by Title 
                     </label> 
                     <input type="search" id="game-search" placeholder="Enter game title..." className="search-input" 
-                    onChange={(event)} = { (event) => setQuery(event.target.value) }/>
+                    onChange={(event) => setQuery(event.target.value)}
+/>
             </div>
         </div>
     </section>
