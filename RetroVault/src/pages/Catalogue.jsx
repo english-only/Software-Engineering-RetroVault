@@ -25,10 +25,28 @@ function Catalogue() {
                     Search games by Title 
                     </label> 
                     <input type="search" id="game-search" placeholder="Enter game title..." className="search-input" 
-                    onChange={(event) => setQuery(event.target.value)}
+                    value={query} onChange={(event) => setQuery(event.target.value)}
 />
             </div>
+            <p className="result-coun" role="status">{results.length} {results.length === 1 ? 'game' : 'games'}</p>
         </div>
+        {results.length > 0 ? (
+            <div className="game-grid">
+                {results.map((game) => (
+                    <li key={game.Game} className="game-grid-item">
+                        <GameCard game={game} />
+                    </li>
+                ))}
+            </div>
+        ) : (
+            <div className="empty-state">
+                <p>No games match "{query}".</p>
+                <button className="primary-button"
+                type='button'
+                onClick={() => setQuery('')}>Clear Search
+                </button>
+            </div>
+        )}
     </section>
   );
 }

@@ -8,13 +8,14 @@ function GameCard({ game }) {
       <p className="game-card-genre">{game.Genre}</p>
 
       {game.GameLink && (
-        <a href=" {game.GameLink"
+        <a
+        href={game.GameLink}
         className="game-card-link" 
         target="_blank"
         rel="noreferrer"
        
         >
-            WikiPedia
+            Wikipedia
             <span className="visually-hidden">
                 {''}
                 article for {game.Game} 

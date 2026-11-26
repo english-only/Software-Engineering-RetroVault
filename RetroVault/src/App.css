@@ -79,8 +79,9 @@ a:focus-visible, button:focus-visible input:focus-visible {
 }
 
 .hero-title {
-  max-width: 16ch;
+  max-width: 40ch;
   margin: 0;
+
 }
 
 .hero--description{
@@ -98,6 +99,10 @@ a:focus-visible, button:focus-visible input:focus-visible {
   border: 1px solid var(--text-h);
   border-radius: 6px;
   cursor: pointer;
+}
+
+.primary-button{
+  box-shadow: var(--shadow);
 }
 
 .catalogue{
@@ -145,7 +150,7 @@ a:focus-visible, button:focus-visible input:focus-visible {
   color: var(--text);
 }
 
-.search-input {5
+.search-input {
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;
