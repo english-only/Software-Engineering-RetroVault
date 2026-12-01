@@ -1,13 +1,3 @@
-function getGenreFamily(genre) {
-  const family = String(genre).split('/')[0].toLowerCase().trim();
-
-  if (family === 'sport') return 'sports';
-  if (family === 'role playing' || family === 'role-playing') return 'rpg';
-  if (family === 'board game') return 'party';
-
-  return family;
-}
-
 function SourceLink({ url, children }) {
   if (!url) {
     return <span className="game-card-source-plain">{children}</span>;
@@ -28,7 +18,7 @@ function SourceLink({ url, children }) {
 
 function GameCard({ game }) {
   return (
-    <article className="game-card" data-genre={getGenreFamily(game.Genre)}>
+    <article className="game-card">
       <h3 className="game-card-title">{game.Game}</h3>
 
       <p className="game-card-meta">{game.Year}</p>
