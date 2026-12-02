@@ -6,7 +6,7 @@
  *   assets      cache first - Vite fingerprints filenames, so they cannot go stale
  */
 
-const CACHE = 'retrovault-v1';
+const CACHE = 'retrovault-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -17,7 +17,22 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    (async () => {
+      try {
+        const response = await fetch('/index.html', { cache: 'no-store' });
+        const html = await response.text();
+        const assetUrls = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((m) => m[1]);
+        if (assetUrls.length) {
+          const cache = await caches.open(CACHE);
+          await cache.addAll(assetUrls);
+        }
+      } catch {
+        // Offline during activation: the next online visit fills the cache.
+      }
+      await self.clients.claim();
+    })(),
+  );
 });
 
 self.addEventListener('fetch', (event) => {
